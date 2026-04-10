@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | InclusionHub</title>
+
+    <link rel="stylesheet" href="resource.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="wrapper">
+        <nav>
+            <div class="brand">InclusionHub</div>
+
+            <div class="menu">
+                <a href="indexmain.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#" class="active">Resources</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="satndalonequize page.html">Quiz</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section">
+    <div class="wrapper">
+        <h1>Learning Resources</h1>
+        <p>Explore curated materials to understand gender equality and inclusivity.</p>
+    </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section">
+    <div class="wrapper">
+
+        <h2>Browse Topics</h2>
+        <p>Filter and explore resources based on your interest.</p>
+
+        <!-- FILTER -->
+        <div class="filter-group">
+            <button class="filter-chip active" data-type="all">All</button>
+            <button class="filter-chip" data-type="article">Articles</button>
+            <button class="filter-chip" data-type="video">Videos</button>
+            <button class="filter-chip" data-type="tool">Toolkits</button>
+            <button class="filter-chip" data-type="research">Research</button>
+            <button class="filter-chip" data-type="course">Courses</button>
+        </div>
+
+        <!-- CARDS -->
+        <div class="card-grid">
+
+            <div class="info-card" data-category="article">
+                <div class="card-icon">📰</div>
+                <h3>Gender Identity Basics</h3>
+                <p>Understand the core ideas behind gender identity and expression.</p>
+                <a href="https://www.un.org/en/gender-inclusive-language/guidelines.shtml" class="card-link">Read More</a>
+            </div>
+
+            <div class="info-card" data-category="video">
+                <div class="card-icon">🎥</div>
+                <h3>Media & Gender Bias</h3>
+                <p>Explore how media shapes gender stereotypes.</p>
+                <a href="https://www.youtube.com/watch?v=nWu44AqF0iI" class="card-link">Watch</a>
+            </div>
+
+            <div class="info-card" data-category="tool">
+                <div class="card-icon">🧰</div>
+                <h3>Inclusive Workplace Guide</h3>
+                <p>Practical steps to build inclusive environments.</p>
+                <a href="https://www.ilo.org/wcmsp5/groups/public/---dgreports/---gender/documents/publication/wcms_192021.pdf" class="card-link">Download</a>
+            </div>
+
+            <div class="info-card" data-category="research">
+                <div class="card-icon">📊</div>
+                <h3>Education Impact Study</h3>
+                <p>Research on gender sensitization in schools.</p>
+                <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7058507/" class="card-link">View</a>
+            </div>
+
+            <div class="info-card" data-category="course">
+                <div class="card-icon">🎓</div>
+                <h3>Online Certification</h3>
+                <p>Learn gender equality concepts with certification.</p>
+                <a href="https://www.edx.org/search?q=gender+equality" class="card-link">Enroll</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrapper">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>InclusionHub</h3>
+                <p>Promoting awareness and equality through education.</p>
+            </div>
+
+            <div>
+                <h3>Links</h3>
+                <p><a href="about.html">About</a></p>
+                <p><a href="glossary.html">Glossary</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Email: support@inclusionhub.com</p>
+                <p>Phone: +91 9355069440</p>
+            </div>
+
+        </div>
+
+        <p style="text-align:center; margin-top:20px;">
+            © 2026 InclusionHub
+        </p>
+
+    </div>
+</footer>
+
+<!-- FILTER SCRIPT -->
+<script>
+const buttons = document.querySelectorAll(".filter-chip");
+const cards = document.querySelectorAll(".info-card");
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const type = btn.getAttribute("data-type");
+
+        cards.forEach(card => {
+            const category = card.getAttribute("data-category");
+
+            if (type === "all" || type === category) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+    });
+});
+</script>
+
+</body>
+</html>

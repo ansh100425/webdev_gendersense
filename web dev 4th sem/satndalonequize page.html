@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | InclusionHub</title>
+
+    <link rel="stylesheet" href="stylequize.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="wrapper">
+        <nav>
+            <div class="brand">InclusionHub</div>
+
+            <div class="menu">
+                <a href="indexmain.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="resource.html">Resources</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="#" class="active">Quiz</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section">
+    <div class="wrapper">
+        <h1>Knowledge Check</h1>
+        <p>Test your understanding of gender equality and inclusivity.</p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-area">
+    <div class="wrapper">
+
+        <div id="quiz-section" class="quiz-box active">
+
+            <h2>Interactive Quiz</h2>
+
+            <!-- PROGRESS -->
+            <div class="progress-bar">
+                <span id="progress-text">Question 1 / 3</span>
+                <div class="bar">
+                    <div id="bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS -->
+            <div id="question-container"></div>
+
+            <!-- NAV -->
+            <div class="quiz-controls">
+                <button id="prev-btn">Back</button>
+                <button id="next-btn">Next</button>
+                <button id="submit-btn" style="display:none;">Finish</button>
+            </div>
+
+        </div>
+
+        <!-- RESULT -->
+        <div id="result-section" class="quiz-box">
+
+            <h2>Your Result</h2>
+            <p>You scored <span id="score">0</span>/3</p>
+
+            <div id="result-feedback"></div>
+
+            <button id="retry-btn">Try Again</button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrapper">
+        <div class="footer-grid">
+            <div>
+                <h3>InclusionHub</h3>
+                <p>Learning platform for awareness and equality.</p>
+            </div>
+
+            <div>
+                <h3>Links</h3>
+                <p><a href="about.html">About</a></p>
+                <p><a href="resource.html">Resources</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Email: support@inclusionhub.com</p>
+                <p>Phone: +91 9876543210</p>
+            </div>
+        </div>
+
+        <p style="text-align:center; margin-top:20px;">
+            © 2026 InclusionHub
+        </p>
+    </div>
+</footer>
+
+<!-- QUIZ SCRIPT -->
+<script>
+const questions = [
+    {
+        q: "What is the main goal of gender sensitization?",
+        options: [
+            "Promote dominance",
+            "Raise awareness about equality",
+            "Create separation",
+            "Assign roles"
+        ],
+        answer: 1
+    },
+    {
+        q: "Which is a gender stereotype?",
+        options: [
+            "People are unique",
+            "Women are better caregivers",
+            "Skills vary",
+            "Learning styles differ"
+        ],
+        answer: 1
+    },
+    {
+        q: "Gender-neutral language means?",
+        options: [
+            "Only male terms",
+            "Only female terms",
+            "Avoid bias in language",
+            "Alternate gender terms"
+        ],
+        answer: 2
+    }
+];
+
+let current = 0;
+let score = 0;
+
+const container = document.getElementById("question-container");
+const progressText = document.getElementById("progress-text");
+const barFill = document.getElementById("bar-fill");
+
+function loadQuestion() {
+    const data = questions[current];
+
+    container.innerHTML = `
+        <h3>${data.q}</h3>
+        ${data.options.map((opt, i) =>
+            `<label><input type="radio" name="q" value="${i}"> ${opt}</label>`
+        ).join("")}
+    `;
+
+    progressText.textContent = `Question ${current+1} / ${questions.length}`;
+    barFill.style.width = ((current+1)/questions.length)*100 + "%";
+}
+
+function nextQuestion() {
+    const selected = document.querySelector('input[name="q"]:checked');
+    if (!selected) return;
+
+    if (parseInt(selected.value) === questions[current].answer) score++;
+
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function prevQuestion() {
+    if (current > 0) {
+        current--;
+        loadQuestion();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz-section").style.display = "none";
+    document.getElementById("result-section").style.display = "block";
+
+    document.getElementById("score").textContent = score;
+
+    let feedback = "";
+    if (score >= 2) feedback = "Great job! 🎉";
+    else feedback = "Keep learning and try again!";
+
+    document.getElementById("result-feedback").textContent = feedback;
+}
+
+document.getElementById("next-btn").onclick = nextQuestion;
+document.getElementById("prev-btn").onclick = prevQuestion;
+document.getElementById("retry-btn").onclick = () => location.reload();
+
+loadQuestion();
+</script>
+
+</body>
+</html>

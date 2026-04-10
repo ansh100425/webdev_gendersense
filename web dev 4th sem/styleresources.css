@@ -1,0 +1,140 @@
+/* RESOURCES SECTION */
+.resources-section {
+    margin: 70px 0;
+}
+
+/* GRID */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* CARD */
+.info-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s;
+    border-left: 4px solid #3b82f6;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ICON AREA */
+.card-icon-box {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+.card-icon-box span {
+    font-size: 2.5rem;
+    color: #1e40af;
+}
+
+/* CONTENT */
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 1.2rem;
+    color: #1e40af;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+/* META */
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* TYPE TAG */
+.tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 15px;
+}
+
+/* LINK */
+.card-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+}
+
+.card-link::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: #3b82f6;
+    transition: 0.3s;
+}
+
+.card-link:hover::after {
+    width: 100%;
+}
+
+/* FILTERS */
+.filter-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-chip {
+    border: 1px solid #3b82f6;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: transparent;
+    color: #3b82f6;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+    background: #3b82f6;
+    color: white;
+}
+
+/* INTRO */
+.section-intro {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    text-align: center;
+    color: #6b7280;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
